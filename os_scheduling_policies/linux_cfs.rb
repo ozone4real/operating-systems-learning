@@ -41,8 +41,7 @@ NICENESS_TO_WEIGHTS = {
   16 => 29,
   17 => 23,
   18 => 18,
-  19 => 15,
-  20 => 12
+  19 => 15
 }
 
 require("securerandom")
@@ -212,7 +211,7 @@ producer_thread = Thread.new do
     end
   end
 
-  my_kernel.add_job(20) do |_kernel|
+  my_kernel.add_job(19) do |_kernel|
     loop do
     end
   end

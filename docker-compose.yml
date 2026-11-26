@@ -4,5 +4,6 @@ services:
   playground:
     platform: linux/amd64
     build: .
+    command: /bin/bash
     volumes:
       - .:/playground
