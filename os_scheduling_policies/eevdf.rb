@@ -1,6 +1,7 @@
 # Demonstration of the Earliest Eligible Virtual Deadline First (EEVDF) scheduling algorithm (https://www.cs.unc.edu/~jeffay/papers/RTSS-96a.pdf).
 # This algorithm succeeded the Linux Completely Fair Scheduler from Linux 6.
 
+
 require("securerandom")
 require("benchmark")
 
@@ -229,7 +230,7 @@ producer_thread = Thread.new do
 
   sleep(50)
 
-  my_kernel.add_job(-10) do |_kernel|
+  my_kernel.add_job(-5) do |_kernel|
     loop do
     end
   end

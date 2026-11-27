@@ -1,6 +1,17 @@
 require("securerandom")
 require("benchmark")
 
+# Demonstration of the Linux Completely Fair Scheduler (CFS). This is a deterministic proportional share
+# scheduling algorithm.
+#
+# - Processes are assigned niceness levels, which map to weights. This determines the process' share of the CPU over a time period
+# - Certain configurable parameters influence the time slice processes get. 2 main ones are sched_latency and min_granularity.
+#   A process time slice when it runs = (process' weight/total weight) * ( max(sched_latency, min_granularity)/no. of active processes)
+# - Processes accumulate virtual runtime (vruntime) proportional to how much cpu time it uses and their weight.
+#   When a process runs, it's virtual runtime is incremented by (weight 0 (i.e., 1024)/process' weight) * last runtime.
+# - So the larger a process' weight, the larger it's time slice and slower it's accumulation of vruntime.
+# - The process with the least vruntime always gets to run (for it's apportioned time slice).
+
 NICENESS_TO_WEIGHTS = {
   -20 => 88761,
   -19 => 71755,
@@ -47,8 +58,6 @@ NICENESS_TO_WEIGHTS = {
 require("securerandom")
 require("benchmark")
 
-# Demonstration of the Linux Completely Fair Scheduler (CFS). This is a deterministic proportional share
-# scheduler
 class Job
   attr_reader(:id, :pid, :niceness, :weight, :vruntime)
 
